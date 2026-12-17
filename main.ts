@@ -1,8 +1,9 @@
 import fs from "node:fs";
 import path from "node:path";
 
-// IBAN mod-97: strip spaces, uppercase, shape check, then
-// rotate first 4 chars to the end and fold A-Z as 10-35.
+// IBAN mod-97, entrypoint main.ts run by Node 22: strip
+// spaces, uppercase, shape check, rotate first 4 chars to
+// the end and fold A-Z as 10-35, remainder must be 1.
 const SHAPE = /^[A-Z]{2}\d{2}[A-Z0-9]+$/;
 
 // Country code is the first two letters when present, else XX,
