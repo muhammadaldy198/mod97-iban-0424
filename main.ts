@@ -7,7 +7,8 @@ import path from "node:path";
 const SHAPE = /^[A-Z]{2}\d{2}[A-Z0-9]+$/;
 
 // Country code is the first two letters when present, else XX,
-// even when the rest of the candidate is invalid.
+// even when the rest of the candidate is invalid. Length and
+// shape are checked before the mod-97 fold runs.
 export function checkLine(line) {
   const s = line.replace(/ /g, "").toUpperCase();
   const cc =
